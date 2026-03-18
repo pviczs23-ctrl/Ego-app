@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Orbitron", sans-serif;
+  --font-sans: "Inter", sans-serif;
+  --color-primary: #BF00FF; /* Neon Purple */
+  --color-secondary: #007FFF; /* Neon Blue */
+  --color-accent: #00FFFF; /* Cyan */
+  --color-background: #0D0D0D; /* Deep Black */
+  --color-surface: rgba(255, 255, 255, 0.03);
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #94A3B8;
+}
+
+@layer base {
+  html {
+    font-size: 90%;
+  }
+  html, body, #root {
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    background-color: #0D0D0D;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    @apply bg-background text-text-primary font-sans selection:bg-primary/30;
+  }
+}
+
+.neon-border {
+  border: 0.5px solid rgba(191, 0, 255, 0.3);
+}
+
+.neon-text-primary {
+  text-shadow: 0 0 15px rgba(191, 0, 255, 0.5);
+}
+
+.neon-text-secondary {
+  text-shadow: 0 0 15px rgba(0, 127, 255, 0.5);
+}
+
+.neon-text-accent {
+  text-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+}
+
+.glass {
+  @apply bg-surface backdrop-blur-[12px];
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.glass-primary {
+  @apply bg-primary/5 backdrop-blur-[12px];
+  border: 1px solid rgba(191, 0, 255, 0.2);
+  box-shadow: 0 0 20px rgba(191, 0, 255, 0.1);
+}
+
+.glass-accent {
+  @apply bg-accent/5 backdrop-blur-[12px];
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.1);
+}
+
+.neon-glow-primary {
+  box-shadow: 0 0 15px rgba(191, 0, 255, 0.3);
+}
+
+.neon-glow-accent {
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+}
+
+.radar-grid {
+  stroke: rgba(255, 255, 255, 0.05);
+  stroke-width: 0.5;
+}
+
+.radar-poly {
+  fill: url(#radarGradient);
+  stroke: var(--color-primary);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 8px var(--color-primary));
+}
